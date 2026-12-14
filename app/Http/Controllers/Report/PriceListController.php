@@ -21,6 +21,11 @@ class PriceListController extends Controller
         $mapStockByProduct = ReportService::getValueRecapMapStock([], []);
 
         $prices = Price::all();
+
+        if(!isUserSuperAdmin() && !isUserSuperAdminBranch()) {
+            $prices = $prices->skip(1);
+        }
+
         $reportDate = Carbon::parse()->isoFormat('dddd, D MMMM Y, HH:mm:ss');
 
         $data = [
@@ -42,8 +47,6 @@ class PriceListController extends Controller
     }
 
     public function pdf() {
-        set_time_limit(300);
-
         $products = ProductService::getBaseQueryIndex();
         $mapPriceByProduct = ReportService::getPriceListMapPrice([]);
         $mapStockByProduct = ReportService::getValueRecapMapStock([], []);
