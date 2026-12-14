@@ -15,6 +15,7 @@
                     @foreach($prices as $price)
                         <td>{{ $price->name }}</td>
                     @endforeach
+                    <th>Stok Sisa</th>
                 </tr>
             </thead>
             <tbody>
@@ -27,6 +28,7 @@
                         @foreach($prices as $price)
                             <td>{{ $mapPriceByProduct[$product->id][$price->id] ?? 0 }}</td>
                         @endforeach
+                        <td>{{ $mapStockByProduct[$product->id] ?? 0 }}</td>
                     </tr>
                 @endforeach
             </tbody>

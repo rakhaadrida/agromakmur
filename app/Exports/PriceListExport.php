@@ -26,6 +26,7 @@ class PriceListExport extends DefaultValueBinder implements FromView, ShouldAuto
     {
         $products = ProductService::getBaseQueryIndex();
         $mapPriceByProduct = ReportService::getPriceListMapPrice([]);
+        $mapStockByProduct = ReportService::getValueRecapMapStock([], []);
 
         $prices = Price::all();
         $exportDate = Carbon::now()->isoFormat('dddd, D MMMM Y, HH:mm:ss');
@@ -33,6 +34,7 @@ class PriceListExport extends DefaultValueBinder implements FromView, ShouldAuto
         $data = [
             'products' => $products,
             'mapPriceByProduct' => $mapPriceByProduct,
+            'mapStockByProduct' => $mapStockByProduct,
             'prices' => $prices,
             'exportDate' => $exportDate,
         ];
@@ -57,7 +59,7 @@ class PriceListExport extends DefaultValueBinder implements FromView, ShouldAuto
 
         $range = 4 + $products->count();
         $rangeStr = strval($range);
-        $rangeColumn = $this->numberToExcelColumn(4 + $prices->count());
+        $rangeColumn = $this->numberToExcelColumn(5 + $prices->count());
         $rangeTab = $rangeColumn.$rangeStr;
 
         $header = 'A4:'.$rangeColumn.'4';
@@ -99,6 +101,11 @@ class PriceListExport extends DefaultValueBinder implements FromView, ShouldAuto
         $rangeTab = $rangeQuantityColumn.$rangeStr;
 
         $rangeNumberCell = 'E5:'.$rangeTab;
+        $sheet->getStyle($rangeNumberCell)->getAlignment()->setHorizontal('right');
+        $sheet->getStyle($rangeNumberCell)->getNumberFormat()->setFormatCode('#,##0');
+
+        $rangeTab = $rangeColumn.$rangeStr;
+        $rangeNumberCell = $rangeColumn.'5:'.$rangeTab;
         $sheet->getStyle($rangeNumberCell)->getAlignment()->setHorizontal('right');
         $sheet->getStyle($rangeNumberCell)->getNumberFormat()->setFormatCode('#,##0');
     }
