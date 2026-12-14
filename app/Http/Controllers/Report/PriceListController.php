@@ -52,6 +52,11 @@ class PriceListController extends Controller
         $mapStockByProduct = ReportService::getValueRecapMapStock([], []);
 
         $prices = Price::all();
+
+        if(!isUserSuperAdmin() && !isUserSuperAdminBranch()) {
+            $prices = $prices->skip(1);
+        }
+        
         $exportDate = Carbon::parse()->isoFormat('dddd, D MMMM Y, HH:mm:ss');
         $fileDate = Carbon::now()->format('Y_m_d');
 

@@ -29,6 +29,11 @@ class PriceListExport extends DefaultValueBinder implements FromView, ShouldAuto
         $mapStockByProduct = ReportService::getValueRecapMapStock([], []);
 
         $prices = Price::all();
+
+        if(!isUserSuperAdmin() && !isUserSuperAdminBranch()) {
+            $prices = $prices->skip(1);
+        }
+
         $exportDate = Carbon::now()->isoFormat('dddd, D MMMM Y, HH:mm:ss');
 
         $data = [
@@ -56,6 +61,10 @@ class PriceListExport extends DefaultValueBinder implements FromView, ShouldAuto
 
         $products = Product::all();
         $prices = Price::all();
+
+        if(!isUserSuperAdmin() && !isUserSuperAdminBranch()) {
+            $prices = $prices->skip(1);
+        }
 
         $range = 4 + $products->count();
         $rangeStr = strval($range);
