@@ -18,6 +18,7 @@ class PriceListController extends Controller
         $categories = Category::all();
         $products = ProductService::getBaseQueryIndex();
         $mapPriceByProduct = ReportService::getPriceListMapPrice([]);
+        $mapStockByProduct = ReportService::getValueRecapMapStock([], []);
 
         $prices = Price::all();
         $reportDate = Carbon::parse()->isoFormat('dddd, D MMMM Y, HH:mm:ss');
@@ -26,6 +27,7 @@ class PriceListController extends Controller
             'categories' => $categories,
             'products' => $products,
             'mapPriceByProduct' => $mapPriceByProduct,
+            'mapStockByProduct' => $mapStockByProduct,
             'prices' => $prices,
             'reportDate' => $reportDate,
         ];

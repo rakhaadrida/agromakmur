@@ -52,6 +52,7 @@
                                             @foreach($prices as $price)
                                                 <td class="align-middle th-price-list-price">{{ $price->name }}</td>
                                             @endforeach
+                                            <td class="align-middle th-price-stock">Stok Sisa</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -64,6 +65,7 @@
                                                 @foreach($prices as $price)
                                                     <td class="text-right" data-sort="{{ $mapPriceByProduct[$product->id][$price->id] ?? 0 }}">{{ formatPrice($mapPriceByProduct[$product->id][$price->id] ?? 0) }}</td>
                                                 @endforeach
+                                                <td class="text-right" data-sort="{{ $mapStockByProduct[$product->id] ?? 0 }}">{{ formatQuantity($mapStockByProduct[$product->id] ?? 0) }}</td>
                                             </tr>
                                         @empty
                                             <tr>
