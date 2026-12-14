@@ -42,8 +42,11 @@ class PriceListController extends Controller
     }
 
     public function pdf() {
+        set_time_limit(300);
+
         $products = ProductService::getBaseQueryIndex();
         $mapPriceByProduct = ReportService::getPriceListMapPrice([]);
+        $mapStockByProduct = ReportService::getValueRecapMapStock([], []);
 
         $prices = Price::all();
         $exportDate = Carbon::parse()->isoFormat('dddd, D MMMM Y, HH:mm:ss');
@@ -52,6 +55,7 @@ class PriceListController extends Controller
         $data = [
             'products' => $products,
             'mapPriceByProduct' => $mapPriceByProduct,
+            'mapStockByProduct' => $mapStockByProduct,
             'prices' => $prices,
             'exportDate' => $exportDate,
         ];

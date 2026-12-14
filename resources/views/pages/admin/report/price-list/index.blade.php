@@ -69,7 +69,7 @@
                                             </tr>
                                         @empty
                                             <tr>
-                                                <td colspan="{{ $prices->count() + 4 }}" class="text-center text-dark text-bold h4 p-2">Tidak Ada Data</td>
+                                                <td colspan="{{ $prices->count() + 5 }}" class="text-center text-dark text-bold h4 p-2">Tidak Ada Data</td>
                                             </tr>
                                         @endforelse
                                     </tbody>

@@ -134,16 +134,8 @@
                 width: 20px;
             }
 
-            .td-receipt-number {
-                width: 70px;
-            }
-
-            .td-category {
-                width: 110px;
-            }
-
-            .td-price {
-                width: 50px;
+            .td-quantity {
+                width: 30px;
             }
         </style>
     </head>
@@ -164,6 +156,7 @@
                         @foreach($prices as $price)
                             <td class="align-middle td-price">{{ $price->name }}</td>
                         @endforeach
+                        <td class="align-middle td-quantity">Stok Sisa</td>
                     </tr>
                 </thead>
                 <tbody>
@@ -176,10 +169,11 @@
                             @foreach($prices as $price)
                                 <td class="text-right">{{ formatPrice($mapPriceByProduct[$product->id][$price->id] ?? 0) }}</td>
                             @endforeach
+                            <td class="text-right">{{ formatQuantity($mapStockByProduct[$product->id] ?? 0) }}</td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="{{ $prices->count() + 4 }}" class="text-center text-dark text-bold h4 p-2">Tidak Ada Data</td>
+                            <td colspan="{{ $prices->count() + 5 }}" class="text-center text-dark text-bold h4 p-2">Tidak Ada Data</td>
                         </tr>
                     @endforelse
                 </tbody>
